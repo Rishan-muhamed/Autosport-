@@ -1,0 +1,57 @@
+name: iOS CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Create non-production test configuration
+        run: |
+          cat > ios/Config/Secrets.xcconfig <<'CFG'
+          SHOPIFY_STOREFRONT_TOKEN = unit-test-token
+          CFG
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Run iOS unit tests
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          DESTINATION=$(python3 - <<'PY'
+          import json, subprocess
+          raw = subprocess.check_output([
+              'xcrun', 'simctl', 'list', 'devices', 'available', '-j'
+          ])
+          data = json.loads(raw)
+          preferred = None
+          fallback = None
+          for runtime, devices in data.get('devices', {}).items():
+              if 'iOS' not in runtime:
+                  continue
+              for d in devices:
+                  name = d.get('name', '')
+                  udid = d.get('udid')
+                  if not udid:
+                      continue
+                  fallback = fallback or udid
+                  if name.startswith('iPhone'):
+                      preferred = preferred or udid
+          print(preferred or fallback or '')
+          PY
+          )
+          test -n "$DESTINATION"
+          xcodebuild \
+            -project AutoSportsCarCare.xcodeproj \
+            -scheme AutoSportsCarCare \
+            -destination "platform=iOS Simulator,id=$DESTINATION" \
+            test

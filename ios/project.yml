@@ -1,0 +1,57 @@
+name: AutoSportsCarCare
+options:
+  minimumXcodeGenVersion: 2.42.0
+settings:
+  base:
+    SWIFT_VERSION: 6.0
+    IPHONEOS_DEPLOYMENT_TARGET: 17.0
+configs:
+  Debug: debug
+  Release: release
+packages:
+  ShopifyCheckoutSheetKit:
+    url: https://github.com/Shopify/checkout-sheet-kit-swift
+    exactVersion: 3.8.1
+targets:
+  AutoSportsCarCare:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - AutoSportsCarCare
+    dependencies:
+      - package: ShopifyCheckoutSheetKit
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: AUTO SPORTS CAR CARE
+        INFOPLIST_KEY_SHOPIFY_DOMAIN: $(SHOPIFY_DOMAIN)
+        INFOPLIST_KEY_SHOPIFY_API_VERSION: $(SHOPIFY_API_VERSION)
+        INFOPLIST_KEY_SHOPIFY_STOREFRONT_TOKEN: $(SHOPIFY_STOREFRONT_TOKEN)
+  AutoSportsCarCareTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - AutoSportsCarCareTests
+    dependencies:
+      - target: AutoSportsCarCare
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  AutoSportsCarCare:
+    build:
+      targets:
+        AutoSportsCarCare: all
+        AutoSportsCarCareTests: [test]
+    test:
+      targets:
+        - AutoSportsCarCareTests

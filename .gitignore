@@ -1,0 +1,16 @@
+.DS_Store
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+backend/.pytest_cache/
+ios/Config/Secrets.xcconfig
+ios/*.xcodeproj/
+ios/DerivedData/
+android/.gradle/
+android/local.properties
+android/app/build/
+*.jks
+*.keystore
+.env
+android/.idea/

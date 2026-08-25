@@ -1,0 +1,8 @@
+[
+  {"name":"positive_available_product_is_buyable","price":"75.00","availableForSale":true,"tags":[],"expected":"buy"},
+  {"name":"zero_price_routes_to_quote","price":"0.00","availableForSale":true,"tags":[],"expected":"quote"},
+  {"name":"negative_price_routes_to_quote","price":"-1.00","availableForSale":true,"tags":[],"expected":"quote"},
+  {"name":"explicit_quote_tag_overrides_positive_price","price":"350.00","availableForSale":true,"tags":["APP_QUOTE_ONLY"],"expected":"quote"},
+  {"name":"sold_out_positive_price_is_unavailable","price":"65.00","availableForSale":false,"tags":[],"expected":"unavailable"},
+  {"name":"quote_precedence_over_sold_out","price":"0.00","availableForSale":false,"tags":[],"expected":"quote"}
+]
